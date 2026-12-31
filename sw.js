@@ -1,6 +1,6 @@
 const prefix='gambit-'+self.registration.scope+'-'
-const name=prefix+'1798730720272'
-self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(["./","./index.html","./assets/dist-Cy89JWsZ.js","./assets/index-BMeL95z-.css","./assets/index-D2Xy2yhR.js","./assets/worker-BSYo8Drt.js","./192.png","./512.png","./camp.png","./cloud.json","./faces.png","./icon.svg","./kaiser.png","./manifest.webmanifest","./qin.png","./rulers1.png","./rulers2.png","./rulers3.png","./winter.png"])).then(()=>self.skipWaiting())))
+const name=prefix+'1798730845665'
+self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(["./","./index.html","./assets/dist-Cy89JWsZ.js","./assets/index-B9d6poAB.js","./assets/index-BMeL95z-.css","./assets/worker-BSYo8Drt.js","./192.png","./512.png","./camp.png","./cloud.json","./faces.png","./icon.svg","./kaiser.png","./manifest.webmanifest","./qin.png","./rulers1.png","./rulers2.png","./rulers3.png","./winter.png"])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith(prefix)||(/^gambit-\d+$/.test(k)&&new URL(self.registration.scope).pathname==='/'))&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
  const req=e.request
