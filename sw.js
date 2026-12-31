@@ -1,0 +1,4 @@
+const name='gambit-1798715773882'
+self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(["/","/index.html","/assets/index-Dcp2q5yt.js","/assets/index-y8ZKkj62.css","/assets/worker-BSYo8Drt.js","/192.png","/512.png","/camp.png","/faces.png","/icon.svg","/kaiser.png","/manifest.webmanifest","/qin.png","/winter.png"])).then(()=>self.skipWaiting())))
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('gambit-')&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
+self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.open(name).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))})
